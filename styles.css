@@ -163,6 +163,11 @@ strong{font-weight:750}
   border-color:rgba(255,255,255,.34);color:#FFFFFF;background:transparent;
 }
 .btn-ghost:hover{border-color:#FFFFFF;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-talk{
+  border-color:var(--green);color:#FFFFFF;background:rgba(3,199,90,.16);
+}
+.btn-talk .i{color:var(--green)}
+.btn-talk:hover{background:rgba(3,199,90,.3);border-color:var(--green);transform:translateY(-2px)}
 .btn-line{
   border-color:var(--green-deep);color:var(--green-deep);background:transparent;
 }
@@ -593,6 +598,8 @@ strong{font-weight:750}
 }
 .qw-tab:hover{color:var(--green-dark);background:#FBFEFC}
 .qw-tab.is-active{color:var(--green-dark);background:var(--paper);border-bottom-color:var(--green)}
+.qw-tab-tail{display:inline}
+@media (max-width:1000px){ .qw-tab-tail{display:none} }
 .qw-panel{padding:clamp(18px,2.4vw,28px)}
 .qw-panel[hidden]{display:none}
 .qw-title{font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:14px}
@@ -691,6 +698,8 @@ strong{font-weight:750}
 .qw-call-list a:hover{border-color:var(--green-deep);background:var(--green-tint);transform:translateY(-1px)}
 .qw-call-list b{display:block;font-size:13.8px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .qw-call-list span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.qw-call-list a.qw-talk{border-color:var(--green-line);background:var(--green-tint)}
+.qw-call-list a.qw-talk:hover{border-color:var(--green-deep);background:#DDF6E7}
 .qw-call-title{margin-top:22px;font-size:13px;font-weight:800;color:var(--green-dark);letter-spacing:-.02em}
 
 /* ---------- 진행 과정 ---------- */
