@@ -1,0 +1,6 @@
+# 오알클린 — 검색엔진 수집 안내
+# 추후 도메인 연결 시 아래 Sitemap 주소를 새 도메인으로 바꿔 주세요.
+User-agent: *
+Allow: /
+
+Sitemap: https://whitenostrills.github.io/orclean/sitemap.xml
