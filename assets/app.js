@@ -356,7 +356,7 @@
       var noteEl = doc.getElementById('prefill-note');
       if (noteEl) {
         noteEl.classList.add('is-on');
-        noteEl.textContent = '맞춤 진단 결과가 아래 상담 신청서에 미리 채워졌습니다. 내용을 확인하시고 이름과 연락처만 남겨 주세요. 40평 이하 월 1회 정기 기준 예상 참고가가 기재되어 있으며, 사진·증상 확인 후 최종 확정합니다.';
+        noteEl.textContent = '맞춤 진단 결과가 아래 상담 신청서에 미리 채워졌습니다. 내용을 확인하시고 이름과 연락처만 남겨 주세요. 정기 관리(월 1회)·1회 단기 방문(일회성) 기준 예상 참고가가 기재되어 있으며, 사진·증상 확인 후 최종 확정합니다.';
       }
     }
     if (params.get('sent') === '1') {
