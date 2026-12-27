@@ -160,42 +160,25 @@ var DIAGNOSIS_CONFIG = {
     return (min === max) ? p + won(min) + '~' : p + won(min) + '~' + won(max);
   }
 
-  /* ---------------------------------------------- 설정값을 화면 문구에 반영 */
+  /* ---------------------------------------------- 설정값을 화면 문구에 반영
+     ※ 결과 화면 전(1~3단계·방문 유형 토글)에는 금액 숫자를 그리지 않는다.
+     금액은 진단을 마치고 결과 화면(buildResult)에 들어갔을 때만 계산해 보여 준다. */
   function paintConfigText() {
-    var visit = curVisit();
-    var band = curBand();
     [].slice.call(doc.querySelectorAll('[data-service-note]')).forEach(function (el) {
       var k = el.getAttribute('data-service-note');
       var s = C.services[k];
-      if (!s) return;
-      var p = priceOf(k, visit, band);
-      el.textContent = p != null ? startText(p, visit) : (C.over100Quote[visit] || s.note);
+      if (s) el.textContent = s.note;
     });
     [].slice.call(doc.querySelectorAll('[data-intensity-note]')).forEach(function (el) {
       var k = el.getAttribute('data-intensity-note');
       var it = C.intensity[k];
-      if (it) el.textContent = it.addMin ? '+ ' + num(it.addMin) + '~' + num(it.addMax) + '원 참고' : it.note;
+      if (!it) return;
+      el.textContent = it.addMin ? '반복 발생 · 상담 시 난이도 상향 반영' : it.note;
     });
     [].slice.call(doc.querySelectorAll('[data-area-note]')).forEach(function (el) {
       var k = el.getAttribute('data-area-note');
       var a = C.area[k];
-      if (!a) return;
-      var row = C.prices[visit][k];
-      el.textContent = row && row.both != null ? '통합 ' + startText(row.both, visit) : C.over100Quote[visit];
-    });
-    /* 방문 유형 토글 두 버튼 모두 구간별 금액을 config에서 그대로 채운다 (정기·1회 동등 노출) */
-    [].slice.call(doc.querySelectorAll('[data-visit-prices]')).forEach(function (box) {
-      var k = box.getAttribute('data-visit-prices');
-      if (!C.prices[k]) return;
-      var lines = [];
-      ['under50', 'mid'].forEach(function (b) {
-        var row = C.prices[k][b];
-        lines.push(C.area[b].label + ' 방역만·소독만 ' + prefixOf(k) + won(row.pest) + '~ / 통합 ' + prefixOf(k) + won(row.both) + '~');
-      });
-      lines.push(C.area.over100.label + ' ' + C.over100Quote[k]);
-      box.innerHTML = lines.map(function (t, i) {
-        return '<span class="visit-price' + (i === 0 ? '' : ' visit-price--sub') + '">' + t + '</span>';
-      }).join('');
+      if (a) el.textContent = a.note;
     });
     [].slice.call(doc.querySelectorAll('[data-bundle-note]')).forEach(function (el) { el.textContent = C.bundle.note; });
     [].slice.call(doc.querySelectorAll('[data-disclaimer]')).forEach(function (el) { el.textContent = C.disclaimer; });
