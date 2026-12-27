@@ -25,4 +25,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://whitenostrills.github.io/orclean/sitemap.xml
+Sitemap: https://orclean.co.kr/sitemap.xml
