@@ -412,16 +412,16 @@ var DIAGNOSIS_CONFIG = {
       '<div class="result-card" style="margin-bottom:12px"><h4>제안 드리는 관리</h4><p><b>' + recommendTitle + '</b> — ' + serviceDesc + '</p></div>' +
       '<div class="result-card" style="margin-bottom:18px"><h4>견적 기준</h4><p>견적은 <b>평수만으로 정하지 않습니다</b>. <b>개체수·발생 강도, 발생 위치, 보내주신 사진·영상</b>을 먼저 보고 산정합니다(빈대·옴은 번식 범위와 개체 밀도 기준). ' + C.priceIntro[visit] + ' 거리별 추가금은 없습니다. ' + C.bundle.label + ' 시 ' + C.bundle.note + '합니다.</p></div>' +
       '<ol class="result-steps">' +
-        '<li><b>1</b><span><b>사진·견적 상담 신청</b> — 아래 버튼을 누르면 오늘 고른 조건과 예상 참고가가 상담 신청서에 그대로 채워집니다. 연락처만 넣어 주세요.</span></li>' +
+        '<li><b>1</b><span><b>견적 상담 신청</b> — 아래 버튼을 누르면 오늘 고른 조건과 예상 참고가가 상담 신청서에 그대로 채워집니다. 연락처만 넣어 주세요. 접수 후 현장 사진 2장은 문자·톡톡으로 보내주시면 됩니다.</span></li>' +
         '<li><b>2</b><span><b>방문 전 연락</b> — ' + urgency.note + '. 06:00–22:00 사이 담당 파트너가 직접 연락드립니다.</span></li>' +
         '<li><b>3</b><span><b>사진·증상 확인 후 최종 확정</b> — 보내주신 사진과 개체수·발생 강도, 발생 위치로 먼저 확인하고, 일정과 최종 비용을 안내한 뒤 방문합니다.</span></li>' +
       '</ol>' +
       '<div class="result-actions">' +
-        '<a class="btn btn-naver btn-lg" id="diag-to-contact" href="contact.html">이 조건으로 사진·견적 상담하기 <span class="arr" aria-hidden="true">→</span></a>' +
+        '<a class="btn btn-naver btn-lg" id="diag-to-contact" href="contact.html">이 조건으로 견적 상담하기 <span class="arr" aria-hidden="true">→</span></a>' +
         '<a class="diag-btn-ghost" href="tel:050713394529">전화 0507-1339-4529</a>' +
         '<button type="button" class="diag-btn-ghost" id="diag-restart">다시 진단하기</button>' +
       '</div>' +
-      '<p class="result-note">접수만으로 비용이 발생하지 않습니다. 위 금액은 예상 참고가이며, 정확한 주기와 비용은 사진·증상 확인 후 확정됩니다.</p>';
+      '<p class="result-note">접수만으로 비용이 발생하지 않습니다. 신청서 접수 후 현장 사진 2장을 문자·톡톡으로 보내주시면 가장 빠르게 확인해 드립니다. 위 금액은 예상 참고가이며, 정확한 주기와 비용은 사진·증상 확인 후 확정됩니다.</p>';
 
     resultEl.innerHTML = resHtml;
 
@@ -440,18 +440,20 @@ var DIAGNOSIS_CONFIG = {
       ' / 시급성: ' + urgency.label +
       ' / ' + quoteMemo + '.';
 
+    /* 면적 구간을 골랐고 정확한 평수 입력이 비어 있으면 구간명(50평 이하 등)을 신청서 면적 칸에 넘긴다 */
+    var areaValue = state.area || q.a.label;
     var contactUrl = 'contact.html?diag=1' +
       '&type=' + encodeURIComponent(typeKey) +
       '&sector=' + encodeURIComponent(sectorValue) +
       '&cycle=' + encodeURIComponent(cycleValue) +
-      '&area=' + encodeURIComponent(state.area) +
+      '&area=' + encodeURIComponent(areaValue) +
       '&urgency=' + encodeURIComponent(urgency.label) +
       '&memo=' + encodeURIComponent(memo);
     var cta = doc.getElementById('diag-to-contact');
     if (cta) cta.href = contactUrl;
     try {
       sessionStorage.setItem('orcleanDiag', JSON.stringify({
-        type: typeKey, sector: sectorValue, cycle: cycleValue, area: state.area, memo: memo, urgency: urgency.label,
+        type: typeKey, sector: sectorValue, cycle: cycleValue, area: areaValue, memo: memo, urgency: urgency.label,
         visit: visit,
         estimate: q.separate ? separateText(q) : lineText(q.min, q.max, visit)
       }));

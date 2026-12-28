@@ -219,7 +219,7 @@
     { cat: '공간별', title: '공장·창고 관리', desc: '해충 취약 구역 중심 · 연면적 맞춤 설계', href: 'business.html#warehouse', icon: 'warehouse', kw: '공장 창고 물류 물류센터 제조 HACCP 집단급식소' },
     { cat: '공간별', title: '원룸·아파트 관리', desc: '입주 전 유입 차단 · 분기 정기 관리', href: 'business.html#home', icon: 'home', kw: '원룸 아파트 가정집 빌라 주거 입주 전 이사 현관문 창틀' },
     { cat: '공간별', title: '병원·약국 관리', desc: '위생 민감 시설 · 약제·환기 안내 포함', href: 'business.html#clinic', icon: 'clinic', kw: '병원 의원 약국 의료기관 대기실 치료실 위생 민감' },
-    { cat: '진단·견적', title: '정기방역 맞춤 진단·예상 견적 툴', desc: '공간·해충·발생 강도·지역권 3단계로 예상 범위 초안 확인 → 사진·견적 상담', href: 'diagnosis.html', icon: 'diag', kw: '진단 자가진단 간편진단 맞춤 진단 예상 견적 가격 비용 단가 견적계산 사진 예약 상담 30초 온라인' },
+    { cat: '진단·견적', title: '정기방역 맞춤 진단·예상 견적 툴', desc: '공간·해충·발생 강도·면적 3단계로 예상 범위 초안 확인 → 견적 상담', href: 'diagnosis.html', icon: 'diag', kw: '진단 자가진단 간편진단 맞춤 진단 예상 견적 가격 비용 단가 견적계산 사진 예약 상담 30초 온라인' },
     { cat: '현장 사례', title: '실제 현장 사례', desc: '15일 추적 2차 방역 등 현장 기록 4건', href: 'cases.html', icon: 'doc', kw: '사례 현장 후기 블로그 실제 방역 기록' },
     { cat: '상담', title: '맞춤 견적·사진 상담 신청', desc: '전화 0507-1339-4529 · 네이버 톡톡 · 상담 06:00–22:00', href: 'contact.html', icon: 'talk', kw: '상담 견적 예약 신청 전화 톡톡 연락 문의 사진' }
   ];
@@ -356,7 +356,7 @@
       var noteEl = doc.getElementById('prefill-note');
       if (noteEl) {
         noteEl.classList.add('is-on');
-        noteEl.textContent = '맞춤 진단 결과가 아래 상담 신청서에 미리 채워졌습니다. 내용을 확인하시고 이름과 연락처만 남겨 주세요. 정기 관리(월 1회)·1회 단기 방문(일회성) 기준 예상 참고가가 기재되어 있으며, 사진·증상 확인 후 최종 확정합니다.';
+        noteEl.textContent = '맞춤 진단 결과가 아래 상담 신청서에 미리 채워졌습니다. 내용을 확인하시고 이름과 연락처만 남겨 주세요. 예상 참고가는 사진·증상 확인 후 최종 확정되며, 접수 후 현장 사진 2장을 문자·톡톡으로 보내주시면 가장 빠르게 확인해 드립니다.';
       }
     }
     if (params.get('sent') === '1') {
